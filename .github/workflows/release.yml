@@ -19,6 +19,9 @@ jobs:
           - os: macos-latest        # Apple Silicon (arm64)
             artifact: muapi-darwin-arm64
 
+          - os: macos-15-intel      # Intel Mac (x86_64)
+            artifact: muapi-darwin-x86_64
+
           - os: ubuntu-22.04        # Linux x86_64
             artifact: muapi-linux-x86_64
 
@@ -117,6 +120,7 @@ jobs:
             | Platform | Binary |
             |---|---|
             | macOS Apple Silicon | `muapi-darwin-arm64` |
+            | macOS Intel | `muapi-darwin-x86_64` |
             | Linux x86_64 | `muapi-linux-x86_64` |
             | Linux ARM64 | `muapi-linux-arm64` |
             | Windows x86_64 | `muapi-windows-x86_64.exe` |
