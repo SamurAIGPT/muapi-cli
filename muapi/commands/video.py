@@ -70,6 +70,8 @@ T2V_MODELS = {
     "vidu-q2-turbo":     "vidu-q2-turbo-text-to-video",
     "vidu-q3-pro":       "vidu-q3-pro-text-to-video",
     "vidu-q3-turbo":     "vidu-q3-turbo-text-to-video",
+    "vidu-q3-pro-spicy":   "vidu-q3-pro-spicy-text-to-video",
+    "vidu-q3-turbo-spicy": "vidu-q3-turbo-spicy-text-to-video",
     # MiniMax / Hailuo
     "minimax-std":       "minimax-hailuo-02-standard-t2v",
     "minimax-pro":       "minimax-hailuo-02-pro-t2v",
@@ -167,6 +169,10 @@ I2V_MODELS = {
     "vidu-q3-flf":       "vidu-q3-pro-first-last-frames",
     "vidu-q4":           "vidu-q4-image-to-video",
     "vidu-q4-ref":       "vidu-q4-reference-to-video",
+    "vidu-q3-pro-spicy":   "vidu-q3-pro-spicy-image-to-video",
+    "vidu-q3-turbo-spicy": "vidu-q3-turbo-spicy-image-to-video",
+    "vidu-q4-spicy":       "vidu-q4-spicy-image-to-video",
+    "vidu-q4-spicy-ref":   "vidu-q4-spicy-reference-to-video",
     # Midjourney
     "midjourney":        "midjourney-v7-image-to-video",
     # MiniMax / Hailuo
@@ -208,6 +214,7 @@ LIST_INPUT_I2V = {
     "vidu", "vidu-q1-ref", "vidu-q2-pro", "vidu-q2-turbo", "vidu-q2-ref",
     "vidu-q2-start-end", "vidu-q3-pro", "vidu-q3-turbo", "vidu-q3-flf",
     "vidu-q4-ref",
+    "vidu-q4-spicy-ref",
     "pixverse-v4.5", "pixverse-v5", "pixverse-v5.5", "pixverse-v6", "pixverse-v6-trans",
     "veo4",
     "sora-2", "sora-2-pro", "sora-2-standard",
