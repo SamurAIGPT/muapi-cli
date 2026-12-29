@@ -161,6 +161,7 @@ TOOLS = [
             "properties": {
                 "prompt":       {"type": "string", "description": "Motion/animation prompt"},
                 "image_url":    {"type": "string", "description": "Source image URL", "format": "uri"},
+                "last_image":   {"type": "string", "description": "Last frame URL (first/last frame models)", "format": "uri"},
                 "model":        {"type": "string", "default": "kling-std",
                                  "enum": ["veo3","veo3-fast","veo3.1","veo3.1-fast","veo3.1-ref",
                                           "veo3.1-lite","veo4",
@@ -182,7 +183,7 @@ TOOLS = [
                                           "vidu","vidu-q1-ref","vidu-q2-pro","vidu-q2-turbo",
                                           "vidu-q2-ref","vidu-q2-start-end",
                                           "vidu-q3-pro","vidu-q3-turbo","vidu-q3-flf",
-                                          "vidu-q4","vidu-q4-ref","vidu-q3-pro-spicy","vidu-q3-turbo-spicy","vidu-q4-spicy","vidu-q4-spicy-ref",
+                                          "vidu-q4","vidu-q4-ref","vidu-q3-pro-spicy","vidu-q3-turbo-spicy","vidu-q4-spicy","vidu-q4-spicy-ref","vidu-q3-pro-spicy-flf","vidu-q3-turbo-spicy-flf",
                                           "midjourney",
                                           "minimax-std","minimax-pro","minimax-2.3-pro",
                                           "minimax-2.3-std","minimax-2.3-fast",
@@ -544,7 +545,7 @@ TOOLS = [
 def _dispatch(tool_name: str, args: dict) -> dict:
     """Call the appropriate muapi endpoint for a tool name."""
     from .image   import T2I_MODELS, I2I_MODELS, WIDTH_HEIGHT_MODELS, LIST_INPUT_MODELS
-    from .video   import T2V_MODELS, I2V_MODELS, LIST_INPUT_I2V
+    from .video   import T2V_MODELS, I2V_MODELS, LIST_INPUT_I2V, LAST_FRAME_I2V
     from .audio   import app as _  # import to ensure module loaded
     from .enhance import app as _
     from .edit    import app as _
@@ -615,6 +616,10 @@ def _dispatch(tool_name: str, args: dict) -> dict:
             payload["images_list"] = [args["image_url"]]
         else:
             payload["image_url"] = args["image_url"]
+        if model in LAST_FRAME_I2V:
+            if not args.get("last_image"):
+                raise ValueError(f"Model {model} also needs last_image")
+            payload["last_image"] = args["last_image"]
         return api_client.generate(endpoint, payload)
 
     if tool_name == "muapi_audio_create":

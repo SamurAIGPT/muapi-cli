@@ -171,6 +171,8 @@ I2V_MODELS = {
     "vidu-q4-ref":       "vidu-q4-reference-to-video",
     "vidu-q3-pro-spicy":   "vidu-q3-pro-spicy-image-to-video",
     "vidu-q3-turbo-spicy": "vidu-q3-turbo-spicy-image-to-video",
+    "vidu-q3-pro-spicy-flf":   "vidu-q3-pro-spicy-first-last-frames",
+    "vidu-q3-turbo-spicy-flf": "vidu-q3-turbo-spicy-first-last-frames",
     "vidu-q4-spicy":       "vidu-q4-spicy-image-to-video",
     "vidu-q4-spicy-ref":   "vidu-q4-spicy-reference-to-video",
     # Midjourney
@@ -203,6 +205,12 @@ I2V_MODELS = {
     "wan-effects":       "generate_wan_ai_effects",
 }
 
+# I2V models that also need "last_image" (first/last frame).
+LAST_FRAME_I2V = {
+    "vidu-q2-start-end", "vidu-q3-flf",
+    "vidu-q3-pro-spicy-flf", "vidu-q3-turbo-spicy-flf",
+}
+
 # I2V models that send images via "images_list" (array) instead of "image_url".
 LIST_INPUT_I2V = {
     "wan2.1", "wan2.1-ref", "wan2.2", "wan2.2-spicy",
@@ -211,9 +219,7 @@ LIST_INPUT_I2V = {
     "seedance-v1.5", "seedance-v1.5-fast", "seedance-v2", "seedance-v2-omni",
     "seedance-2", "seedance-2-fast", "seedance-2-flf", "seedance-2-omni",
     "seedance-2-vip",
-    "vidu", "vidu-q1-ref", "vidu-q2-pro", "vidu-q2-turbo", "vidu-q2-ref",
-    "vidu-q2-start-end", "vidu-q3-pro", "vidu-q3-turbo", "vidu-q3-flf",
-    "vidu-q4-ref",
+    "vidu", "vidu-q1-ref", "vidu-q2-ref", "vidu-q4-ref",
     "vidu-q4-spicy-ref",
     "pixverse-v4.5", "pixverse-v5", "pixverse-v5.5", "pixverse-v6", "pixverse-v6-trans",
     "veo4",
@@ -272,6 +278,7 @@ def generate(
 def from_image(
     prompt: str = typer.Argument(..., help="Motion/animation prompt. Pass '-' for stdin."),
     image: str  = typer.Option(..., "--image", "-i", help="Source image URL"),
+    last_image: Optional[str] = typer.Option(None, "--last-image", help="Last frame URL (first/last frame models)"),
     model: str  = typer.Option("kling-std", "--model", "-m",
                                help=f"Model. Choices: {', '.join(I2V_MODELS)}"),
     duration: int     = typer.Option(5, "--duration", "-D"),
@@ -288,6 +295,8 @@ def from_image(
     if model not in I2V_MODELS:
         error_exit(f"Unknown model '{model}'. Choices: {', '.join(I2V_MODELS)}", exitcodes.VALIDATION)
     endpoint = I2V_MODELS[model]
+    if model in LAST_FRAME_I2V and not last_image:
+        error_exit(f"Model '{model}' also needs --last-image", exitcodes.VALIDATION)
 
     payload: dict = {
         "prompt": prompt,
@@ -297,6 +306,8 @@ def from_image(
         payload["images_list"] = [image]
     else:
         payload["image_url"] = image
+    if model in LAST_FRAME_I2V:
+        payload["last_image"] = last_image
     if webhook:
         payload["webhook_url"] = webhook
 
